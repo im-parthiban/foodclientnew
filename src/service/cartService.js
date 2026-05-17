@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "https://foodrestapi-production-75fe.up.railway.app/api/cart";
+const API_URL = "https://foodrestapinew-1.onrender.com/api/cart";
 
 export const addToCart = async(foodId, token) => {
     try {

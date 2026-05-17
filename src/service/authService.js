@@ -1,7 +1,7 @@
 import axios from "axios";
 import { data } from "react-router-dom";
 
-const API_URL = "https://foodrestapi-production-75fe.up.railway.app/api";
+const API_URL = "https://foodrestapinew-1.onrender.com/api";
 
 export const registerUser = async (data) => {
     try {

@@ -1,0 +1,76 @@
+.rzp-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.rzp-modal {
+  width: 600px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+}
+
+.rzp-container {
+  display: flex;
+}
+
+.rzp-left {
+  width: 40%;
+  border-right: 1px solid #ddd;
+  padding: 15px;
+}
+
+.rzp-option {
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.rzp-option:hover {
+  background: #f5f5f5;
+}
+
+.rzp-option.active {
+  background: #e6f0ff;
+  font-weight: bold;
+}
+
+.rzp-right {
+  width: 60%;
+  padding: 15px;
+}
+
+.rzp-input {
+  width: 100%;
+  margin: 8px 0;
+  padding: 8px;
+}
+
+.rzp-pay-btn {
+  width: 100%;
+  padding: 10px;
+  background: #3399cc;
+  color: white;
+  border: none;
+  margin-top: 10px;
+}
+
+.rzp-success {
+  text-align: center;
+  padding: 40px;
+}
+.modal {
+  background: rgba(0,0,0,0.6);
+}
+@keyframes fadeIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

@@ -1,45 +1,41 @@
 import axios from "axios";
+import { API_URL } from "../util/apiConfig";
 
-const API_URL = "https://foodrestapinew-1.onrender.com/api/cart";
+const CART_URL = `${API_URL}/cart`;
 
-export const addToCart = async(foodId, token) => {
-    try {
-        await axios.post(API_URL, {foodId}, {headers: {"Authorization": `Bearer ${token}`}});
-    } catch (error) {
-        console.error(error)
+const authHeader = (token) => ({
+    headers: { Authorization: `Bearer ${token}` }
+});
+
+export const addToCart = async (foodId, token) => {
+    await axios.post(CART_URL, { foodId }, authHeader(token));
+};
+
+export const removeQtyFromCart = async (foodId, token) => {
+    await axios.post(`${CART_URL}/remove`, { foodId }, authHeader(token));
+};
+
+// The backend removes one unit per call, so repeat it for the whole quantity.
+export const removeItemCompletely = async (foodId, quantity, token) => {
+    for (let i = 0; i < quantity; i++) {
+        await removeQtyFromCart(foodId, token);
     }
-}
+};
 
-
-export const removeQtyFromCart = async(foodId, token) => {
-    try {
-        axios.post(API_URL+"/remove", {foodId}, {headers: {"Authorization": `Bearer ${token}`}})
-    } catch (error) {
-        console.error(error)
-    }
-}
-
-/*export const getCartData = async(token) => {
-    try {
-        const response = await axios.get(API_URL, {headers: {"Authorization": `Bearer ${token}`}})
-        return response.data.items;
-    } catch (error) {
-        console.error(error)
-        return{};//thissssssssssssssssss
-    }
-}*/
+export const clearCart = async (token) => {
+    await axios.delete(CART_URL, authHeader(token));
+};
 
 export const getCartData = async (token) => {
     try {
-        const response = await axios.get(API_URL, {
-            headers: { Authorization: `Bearer ${token}` }
-        });
-        return response.data.items;
+        const response = await axios.get(CART_URL, authHeader(token));
+        return response.data.items || {};
     } catch (error) {
-        if (error.response?.status === 403) {
+        const status = error.response?.status;
+        if (status === 401 || status === 403) {
+            // Expired or invalid token: log the user out locally.
             localStorage.removeItem("token");
-            window.location.href = "/login"; // redirect
         }
-        console.error(error);
+        throw error;
     }
 };

@@ -8,14 +8,14 @@ import { StoreContext } from '../../context/StoreContext'
 const Menubar = () => {
     const [active, setActive] = useState('home');
     const {quantities, token, setToken, setQuantities} = useContext(StoreContext)
-    const uniqueItemsInCart = Object.values(quantities || {}).filter(qty => qty > 0).length;//thisssssss || {}
+    const uniqueItemsInCart = Object.values(quantities || {}).filter(qty => qty > 0).length;
     const navigate = useNavigate()
 
     const logout = () => {
         localStorage.removeItem('token')
         setToken("")
-        navigate("/")
         setQuantities({});
+        navigate("/")
     }
 
     return (
@@ -36,7 +36,6 @@ const Menubar = () => {
                         <li className="nav-item">
                             <Link className={active === 'contact-us' ? "nav-link fw-bold active" : 'nav-link'} to="/contact" onClick={() => setActive('contact-us')}>Contact us</Link>
                         </li>
-
                     </ul>
                     <div className="d-flex align-items-center gap-4">
                         <Link to={`/cart`}>
@@ -46,21 +45,21 @@ const Menubar = () => {
                             </div>
                         </Link>
                         {
-                            !token ? 
+                            !token ?
                             <>
                                 <button className='btn btn-outline-primary' onClick={() => navigate("/login")}>Login</button>
                                 <button className='btn btn-outline-success' onClick={() => navigate("/register")}>Register</button>
-                            </> : (<div className='dropdown text-end'>
-                                    <a href="" className='d-block link-body-emphasis text-decoration-none dropdown-toggle' data-bs-toggle="dropdown" aria-expanded="flase">
+                            </> : (
+                                <div className='dropdown text-end'>
+                                    <a href="#" onClick={(e) => e.preventDefault()} className='d-block link-body-emphasis text-decoration-none dropdown-toggle' data-bs-toggle="dropdown" aria-expanded="false">
                                         <img src={assets.profile} alt="" width={32} height={32} className='rounded-circle'/>
                                     </a>
                                     <ul className='dropdown-menu text-small'>
-                                        <li className='dropdown-item' onClick={() => navigate('/myorders')}>Orders</li>
                                         <li className='dropdown-item' onClick={logout}>Logout</li>
                                     </ul>
-                            </div>)
+                                </div>
+                            )
                         }
-                        
                     </div>
                 </div>
             </div>
